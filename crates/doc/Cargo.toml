@@ -1,0 +1,18 @@
+[package]
+name = "pilotphoto-doc"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+pilotphoto-geom = { workspace = true }
+pilotphoto-color = { workspace = true }
+pilotphoto-raster = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+# Plain data (the engine holds documents in a `Tracked`): the marker and its derive, without the UI.
+craft-tracked = { workspace = true }
+craft-ui-macros = { workspace = true }

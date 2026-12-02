@@ -1,0 +1,29 @@
+[package]
+name = "pilotphoto-engine-paint"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+# The painting commands of the engine (pilotphoto#15710): brushes, erasers, retouching, fills,
+# gradients, red eye, samplers, stamps and the Move tool's picking. Built on pilotphoto-engine-core.
+[dependencies]
+pilotphoto-engine-core = { workspace = true }
+craft-cms = { workspace = true }
+pilotphoto-algo = { workspace = true }
+pilotphoto-color = { workspace = true }
+pilotphoto-compose = { workspace = true }
+pilotphoto-doc = { workspace = true }
+pilotphoto-geom = { workspace = true }
+pilotphoto-io = { workspace = true }
+pilotphoto-paint = { workspace = true }
+pilotphoto-raster = { workspace = true }
+rayon = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+# Core's allocation failpoints, which the brush and fill tests arm.
+[dev-dependencies]
+pilotphoto-engine-core = { workspace = true, features = ["failpoints"] }

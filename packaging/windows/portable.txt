@@ -1,0 +1,9 @@
+PilotPhoto portable mode
+
+While this file sits next to pilotphoto.exe, PilotPhoto keeps its preferences, brush presets,
+crash-recovery autosaves and startup state in the PilotPhotoData folder beside it, and writes
+nothing to %APPDATA% or %LOCALAPPDATA%. Copy the whole folder to move PilotPhoto with its settings.
+
+Delete this file to use the normal per-user folders instead: %APPDATA%\Pilotphoto for settings
+and %LOCALAPPDATA%\Pilotphoto\Recovery for crash-recovery autosaves. If PilotPhotoData can't be
+written (for example on a read-only drive), PilotPhoto says so and uses those folders instead.

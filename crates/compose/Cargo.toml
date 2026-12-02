@@ -1,0 +1,28 @@
+[package]
+name = "pilotphoto-compose"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+pilotphoto-geom = { workspace = true }
+pilotphoto-color = { workspace = true }
+pilotphoto-raster = { workspace = true }
+pilotphoto-doc = { workspace = true }
+pilotphoto-vector = { workspace = true }
+craft-cms = { workspace = true }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+rayon = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }
+criterion = { workspace = true }
+pilotphoto-paint = { workspace = true }
+
+[[bench]]
+name = "compose"
+harness = false

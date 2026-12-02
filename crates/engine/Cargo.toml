@@ -1,0 +1,49 @@
+[package]
+name = "pilotphoto-engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+# Not `src/lib.rs`: the engine's sources moved to crates/engine-core/src, and with the old path gone
+# git carries open branches' edits of `src/lib.rs` to `crates/engine-core/src/lib.rs` (pilotphoto#15710).
+[lib]
+path = "src/facade.rs"
+
+[features]
+# Real-file corpus tests (opt-in; `cargo xtask test-corpus`). Fail when the corpus is missing.
+corpus = ["pilotphoto-engine-vector/corpus"]
+
+# The engine's code and dependencies live in the engine crates; this crate re-exports them.
+[dependencies]
+pilotphoto-engine-core = { workspace = true }
+pilotphoto-engine-paint = { workspace = true }
+pilotphoto-engine-vector = { workspace = true }
+
+# What tests/ and examples/ use.
+[dev-dependencies]
+craft-affinity = { workspace = true, features = ["synth"] }
+craft-cms = { workspace = true }
+craft-develop-model = { workspace = true }
+craft-psd = { workspace = true }
+flate2 = { workspace = true }
+pilotphoto-algo = { workspace = true }
+pilotphoto-codecs = { workspace = true }
+pilotphoto-color = { workspace = true }
+pilotphoto-compose = { workspace = true }
+pilotphoto-doc = { workspace = true }
+pilotphoto-format = { workspace = true }
+pilotphoto-geom = { workspace = true }
+pilotphoto-io = { workspace = true, features = ["testgen"] }
+pilotphoto-paint = { workspace = true }
+pilotphoto-raster = { workspace = true }
+pilotphoto-testkit = { workspace = true }
+pilotphoto-text = { workspace = true }
+pilotphoto-vector = { workspace = true }
+serde_json = { workspace = true }
+rayon = { workspace = true }
+blake3 = { version = "1.8", default-features = false, features = ["pure"] }
+exr = { version = "1.73", default-features = false }
+tempfile = "3"
