@@ -191,12 +191,6 @@ opening a window. Their JSON scripts are adjacent to the images. Reproduce them 
 --scale 1 --out <image.png> --script "$(cat <script.json>)"`; add `--click-at 720,242`
 for the Curves dropdown capture.
 
-![Red and Blue selected; neutral combined Curves entry](images/multi-channel-editing/curves.png)
-
-![Combined and individual Curves choices](images/multi-channel-editing/curves-choices.png)
-
-![Combined Levels entry and native subset histogram](images/multi-channel-editing/levels.png)
-
 ![Drawing changes Red and Blue; Green stays untouched, and Remove keeps colour-only edits on the current layer](images/multi-channel-editing/drawing.png)
 
 ### Public-domain image captures
@@ -214,10 +208,6 @@ and using `rgb-script.json`, `cmyk-script.json` or `lab-script.json`. For the dr
 `--click-at 700,243` for RGB or `--click-at 695,226` for CMYK/Lab.
 
 ![RGB: Red and Blue selected, Green protected](images/multi-channel-editing/rgb.png)
-
-![CMYK: Cyan, Magenta and Yellow selected, Black protected](images/multi-channel-editing/cmyk.png)
-
-![Lab: a and b selected, Lightness protected](images/multi-channel-editing/lab.png)
 
 ### CodeRabbit findings
 
@@ -271,14 +261,7 @@ The original preview filters Green too; the corrected preview retains its origin
 The [capture script](images/multi-channel-editing/gallery-channel-preview-script.json)
 records that explicit visibility override.
 
-![Before: Cutout also changes Green](images/multi-channel-editing/gallery-channel-preview-before.png)
-
-![After: Cutout preserves unselected Green](images/multi-channel-editing/gallery-channel-preview-after.png)
-
 The same synthetic gradient and [pointer script](images/multi-channel-editing/mask-view-script.json)
 show the correction: before, the mask stays white while the stroke changes the layer;
 after, the stroke paints the mask while the layer's gradient stays intact.
 
-![Before: the displayed mask stays white](images/multi-channel-editing/mask-view-before.png)
-
-![After: the displayed mask receives the stroke](images/multi-channel-editing/mask-view-after.png)

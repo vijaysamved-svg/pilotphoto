@@ -128,13 +128,9 @@ wiring tests; it is not a claim of manual full PilotPhoto GUI acceptance. Privat
 and private screenshots are excluded from this repository. The opt-in acceptance harness
 accepts local paths through environment variables; it contains no private artwork.
 
-![Embedded-vector editor chooser](images/embedded-vector-editor-en.png)
-
 Earlier SVG-only Linux Flatpak GUI acceptance verified an editor save through the writable document
 portal reached PilotPhoto's watcher, with an ordinary document opening as a second tab
 in the same PilotVector window. Both launch orders were checked.
-
-![Regular and PilotPhoto vector documents in one PilotVector window](images/embedded-vector-tabs-linux.png)
 
 Separate isolated PilotVector GUI tests saved AI, PDF and EPS back to the same paths
 and opened a second document as another tab. The native-format watcher/engine test
