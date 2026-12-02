@@ -15,7 +15,7 @@
 pub const UPDATE_APP: craft::update::app::App = craft::update::app::App {
     icon_png: Some(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/com.deskpilot.pilotphoto.png")),
     accent: Some([0x2f, 0x7b, 0xf5]),
-    ..craft::update::suite::PILOTPHOTO
+    ..craft::update::suite::PHOTOCRAFT
 };
 
 /// Translate a string literal into the current UI language: `tl!("Image Size…")`.

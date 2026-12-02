@@ -699,7 +699,7 @@ fn a_collection_in_memory_keeps_its_face_order() {
         // A two-face .ttc of the bundled Inter Regular and SemiBold: the `ttcf` header, then
         // each font with its table offsets moved by where it starts.
         let fonts: [&[u8]; 2] = [include_bytes!("../../../../assets/fonts/Inter-Regular.ttf"), include_bytes!("../../../../assets/fonts/Inter-SemiBold.ttf")];
-        let mut ttc = b"ttcfcraft".to_vec();
+        let mut ttc = b"ttcf      ".to_vec();
         let mut start = 20;
         let mut body = Vec::new();
         for f in fonts {
