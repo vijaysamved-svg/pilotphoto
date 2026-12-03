@@ -32,6 +32,17 @@ jobs:
       - name: Point the build at the fonts
         shell: bash
         run: echo "CRAFT_FONTS_DIR=$GITHUB_WORKSPACE/craft-fonts" >> "$GITHUB_ENV"
+      - name: Language data the app builds in (spelling, hyphenation; the version this repo pins)
+        uses: actions/checkout@v4
+        with:
+          repository: storytold/craft-i18n
+          ref: e56d26244bbac099bfd42e23fb12f78a4be418a7
+          path: craft-i18n
+      - name: Point the build at the language data
+        shell: bash
+        run: |
+          echo "CRAFT_I18N_DIR=$GITHUB_WORKSPACE/craft-i18n" >> "$GITHUB_ENV"
+          echo "CRAFT_I18N_REQUIRED=1" >> "$GITHUB_ENV"
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
       - name: Build
@@ -70,6 +81,17 @@ jobs:
       - name: Point the build at the fonts
         shell: bash
         run: echo "CRAFT_FONTS_DIR=$GITHUB_WORKSPACE/craft-fonts" >> "$GITHUB_ENV"
+      - name: Language data the app builds in (spelling, hyphenation; the version this repo pins)
+        uses: actions/checkout@v4
+        with:
+          repository: storytold/craft-i18n
+          ref: e56d26244bbac099bfd42e23fb12f78a4be418a7
+          path: craft-i18n
+      - name: Point the build at the language data
+        shell: bash
+        run: |
+          echo "CRAFT_I18N_DIR=$GITHUB_WORKSPACE/craft-i18n" >> "$GITHUB_ENV"
+          echo "CRAFT_I18N_REQUIRED=1" >> "$GITHUB_ENV"
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
