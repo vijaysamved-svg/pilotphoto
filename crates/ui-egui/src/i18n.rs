@@ -6,7 +6,7 @@
 //! `craft-i18n.rev` to a commit that drops one fails that test until it is updated.
 //!
 //! The catalogs live in [storytold/craft-i18n](https://github.com/storytold/craft-i18n)
-//! (`locales/<code>/common.tsv`, shared by the DeskPilot apps, and `pilotphoto.tsv`), not in this
+//! (`locales/<code>/common.tsv`, shared by the DeskPilot apps, and `photocraft.tsv`), not in this
 //! repository. `build.rs` embeds them from `CRAFT_I18N_DIR` (CI and releases check out the commit
 //! in `craft-i18n.rev`); without it the build is English only. Lookup, fallback (PilotPhoto's rows
 //! over shared ones), plural forms (CLDR) and language names are the `craft-i18n` crate's
@@ -14,12 +14,12 @@
 //! and `{name}` placeholders stay here.
 //!
 //! # Adding or changing a translation
-//! In craft-i18n: add rows to `locales/<code>/pilotphoto.tsv` (its `docs/integration.md`). They
+//! In craft-i18n: add rows to `locales/<code>/photocraft.tsv` (its `docs/integration.md`). They
 //! show here once `craft-i18n.rev` moves to a commit that has them. A feature PR here adds the
 //! English only; `cargo xtask i18n-report` lists what each language lacks.
 //!
 //! # Adding a language
-//! 1. craft-i18n gets `locales/<code>/pilotphoto.tsv` with its `@id language.name` row.
+//! 1. craft-i18n gets `locales/<code>/photocraft.tsv` with its `@id language.name` row.
 //! 2. Add one row to [`LANGUAGES`].
 //!
 //! That is all: the Preferences dropdown and the system-locale match pick it up from the registry.
@@ -243,7 +243,7 @@ impl Lang {
     }
 
     /// Whether `translated`, the lookup's text for (`context`, `source`), comes from PilotPhoto's
-    /// own catalog (`pilotphoto.tsv`, not the shared `common.tsv`). The shared catalog's `@id` rows
+    /// own catalog (`photocraft.tsv`, not the shared `common.tsv`). The shared catalog's `@id` rows
     /// are keyed by the other apps' command ids, which can name another command, so command-id
     /// lookups ask this; every `@id` row PilotPhoto had is in its own catalog. Comparing the text,
     /// not only the key, keeps a shared row out when craft-i18n skipped a malformed own row. A test
@@ -279,7 +279,7 @@ impl Lang {
     }
 }
 
-/// PilotPhoto's own embedded catalog text (`pilotphoto.tsv`) in the locale `code`; empty when
+/// PilotPhoto's own embedded catalog text (`photocraft.tsv`) in the locale `code`; empty when
 /// there is none.
 fn app_catalog(code: &str) -> &'static str {
     CRAFT_I18N.iter().find(|(c, ..)| c.eq_ignore_ascii_case(code)).map_or("", |(_, _, app)| *app)
