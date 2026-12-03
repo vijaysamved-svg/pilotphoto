@@ -55,4 +55,4 @@ jobs:
         with:
           key: tests
       - name: Run the tests
-        run: cargo test --locked -p pilotphoto-engine -p pilotphoto-ui-egui -p pilotphoto-cli --no-fail-fast
+        run: cargo test --locked -p pilotphoto-engine -p pilotphoto-ui-egui -p pilotphoto-cli --no-fail-fast -- --test-threads=2
