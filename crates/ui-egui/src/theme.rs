@@ -76,7 +76,7 @@ impl Palette {
     /// The suite theme id and mode the palette draws.
     fn theme(self) -> (&'static str, bool) {
         match self {
-            Palette::ProMedium => ("craft.deskpilot", true),
+            Palette::ProMedium => ("craft.artcraft", true),
             Palette::Pro => ("craft.pro", true),
             Palette::ProLight => ("craft.pro", false),
             Palette::ProLightGray => ("craft.pro-light-gray", false),

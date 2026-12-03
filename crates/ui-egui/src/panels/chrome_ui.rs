@@ -158,7 +158,8 @@ pub(crate) fn profile_name(doc: &Document) -> String {
     if name.is_empty() {
         return crate::i18n::fmt(tl!("Unnamed {mode} profile"), &[("mode", tl!(mode))]);
     }
-    name.to_owned()
+    // DeskPilot Studio: profiles the shared library made carry its app name; show ours
+    name.replace("PhotoCraft", "PilotPhoto")
 }
 
 /// What the status bar says about the active document's render path: its label, tooltip and

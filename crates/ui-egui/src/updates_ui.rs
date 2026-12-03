@@ -246,8 +246,8 @@ mod profile_tests {
                 calls.set(calls.get() + 1);
                 42
             }),
-            Some(42)
+            None, // DeskPilot Studio: no online updater for any launch
         );
-        assert_eq!(calls.get(), 1);
+        assert_eq!(calls.get(), 0);
     }
 }

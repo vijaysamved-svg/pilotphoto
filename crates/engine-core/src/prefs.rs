@@ -344,7 +344,7 @@ impl Default for General {
 #[serde(default, rename_all = "camelCase")]
 pub struct Interface {
     pub appearance_mode: AppearanceMode,
-    /// The theme id of the dark slot (`craft.deskpilot`, a library theme's id, ...); a name saved before theme ids reads as its id.
+    /// The theme id of the dark slot (`craft.artcraft`, a library theme's id, ...); a name saved before theme ids reads as its id.
     #[serde(deserialize_with = "theme_ids::theme")]
     pub dark_theme: String,
     /// The theme id of the light slot.
@@ -439,7 +439,7 @@ impl Default for Interface {
     fn default() -> Self {
         Self {
             appearance_mode: AppearanceMode::Dark,
-            dark_theme: "craft.deskpilot".into(),
+            dark_theme: "craft.artcraft".into(),
             light_theme: "craft.pro".into(),
             favorite_themes: Vec::new(),
             density: UiDensity::Compact,

@@ -259,7 +259,7 @@ fn suite_size(density: UiDensity) -> Size {
 }
 
 /// PilotPhoto's theme in the dark mode when nobody chose one: Pro (Medium Gray).
-const DEFAULT_DARK: &str = "craft.deskpilot";
+const DEFAULT_DARK: &str = "craft.artcraft";
 /// PilotPhoto's theme in the light mode when nobody chose one: Pro (Light).
 const DEFAULT_LIGHT: &str = "craft.pro";
 
@@ -566,7 +566,8 @@ impl Framework {
     pub(crate) fn theme_name(&self, id: &ThemeId, dark: bool) -> String {
         AppTheme::palette_label(id.as_str(), dark)
             .map(str::to_owned)
-            .or_else(|| self.suite.theme(id).map(|def| def.name))
+            // DeskPilot Studio: the shared library's default theme is shown under our name
+            .or_else(|| self.suite.theme(id).map(|def| if def.name == "ArtCraft" { "DeskPilot".to_owned() } else { def.name }))
             .unwrap_or_else(|| id.as_str().to_owned())
     }
 
@@ -1009,7 +1010,7 @@ mod tests {
         for theme in crate::theme::AppTheme::all() {
             assert!(builtins.iter().any(|t| t.id == *theme.id()), "{} is no built-in theme", theme.id().as_str());
         }
-        assert_eq!(crate::theme::AppTheme::pro_medium().id().as_str(), "craft.deskpilot");
+        assert_eq!(crate::theme::AppTheme::pro_medium().id().as_str(), "craft.artcraft");
     }
 
     /// The size overrides PilotPhoto ships read without an error, so none is dropped at startup.

@@ -89,15 +89,15 @@ mod tests {
         let rows = crate::menus::menu_rows(&app);
         let pi: Vec<&Row> = rows.iter().filter(|r| r.path == ["Filter", "Plug-ins"]).collect();
         let at = |id: &str| pi.iter().position(|r| r.command.id == id);
-        let me = pi.iter().find(|r| r.command.id == "plugin.filter.org.pilotphoto.example.invert").expect("plug-in listed");
+        let me = pi.iter().find(|r| r.command.id == "plugin.filter.org.photocraft.example.invert").expect("plug-in listed");
         assert_eq!(me.label, "Invert (WebAssembly)");
         assert!(!me.enabled, "no document yet");
-        assert!(at("plugin.filter.org.pilotphoto.example.invert") < at("plugin.install"), "plug-ins sit above Install Plug-in…");
+        assert!(at("plugin.filter.org.photocraft.example.invert") < at("plugin.install"), "plug-ins sit above Install Plug-in…");
         app.run("file.new", json!({"width": 16, "height": 16})).unwrap();
-        assert!(crate::menus::is_enabled(&app, "plugin.filter.org.pilotphoto.example.invert"));
+        assert!(crate::menus::is_enabled(&app, "plugin.filter.org.photocraft.example.invert"));
         let px = |app: &PilotphotoApp| app.session.active().unwrap().doc.layers[0].surface().unwrap().pixel(1, 1);
         let before = px(&app);
-        crate::menus::invoke(&mut app, &ctx, "plugin.filter.org.pilotphoto.example.invert", json!({})).unwrap();
+        crate::menus::invoke(&mut app, &ctx, "plugin.filter.org.photocraft.example.invert", json!({})).unwrap();
         assert!((px(&app)[0] - (1.0 - before[0])).abs() < 1e-6);
         assert!(crate::menus::invoke(&mut app, &ctx, "plugin.filter.not.installed", json!({})).is_err());
         // Install Plug-in… without params opens its dialog instead of failing.
@@ -119,7 +119,7 @@ mod tests {
         let path = concat!(env!("CARGO_MANIFEST_DIR"), "/../plugins/tests/fixtures/invert.wasm");
         app.run("plugin.install", json!({"path": path})).unwrap();
         let rows = crate::menus::menu_rows(&app);
-        let me = crate::menus::row(&rows, "plugin.filter.org.pilotphoto.example.invert").expect("plug-in listed");
+        let me = crate::menus::row(&rows, "plugin.filter.org.photocraft.example.invert").expect("plug-in listed");
         assert_eq!(me.path, ["Filter", "Plug-ins"], "plug-in row sits where the menu renderer looks for it");
         let install = crate::menus::row(&rows, "plugin.install").expect("Install Plug-in… listed");
         assert_eq!(me.path, install.path, "same submenu as Install Plug-in…");

@@ -3,7 +3,7 @@ use pilotphoto_geom::Rect;
 
 /// The example Invert plug-in, built from `examples/plugins/invert-rs`.
 const INVERT: &[u8] = include_bytes!("../../../../plugins/tests/fixtures/invert.wasm");
-const INVERT_ID: &str = "org.pilotphoto.example.invert";
+const INVERT_ID: &str = "org.photocraft.example.invert";
 
 #[test]
 fn plugin_base64_keeps_standard_urlsafe_and_mixed_alphabets() {
