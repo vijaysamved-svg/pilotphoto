@@ -3,6 +3,10 @@
 <h1 align="center">PilotPhoto</h1>
 <p align="center"><b>Image editor: layers, selections, brushes, retouching, adjustments, RAW and PSD.</b><br>Part of <b>DeskPilot Studio</b>, the one dashboard for every creative and office tool.</p>
 
+<p align="center"><img src="docs/deskpilot/screenshot.png" alt="PilotPhoto running in DeskPilot Studio" width="900"></p>
+
+*PilotPhoto built from this repository and running on Windows (our own screenshot).*
+
 ## What it is
 
 PilotPhoto is one of the engines of **DeskPilot Studio**. In the Studio it backs the **Photo** editor: the Studio's
