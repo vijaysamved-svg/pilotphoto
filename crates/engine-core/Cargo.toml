@@ -19,7 +19,7 @@ pilotphoto-geom = { workspace = true }
 pilotphoto-color = { workspace = true }
 craft-cms = { workspace = true }
 # PCTIP codec from craft-libs#1564; kept at the same shared revision as the workspace.
-craft-pcraft-tip = { package = "craft-pcraft-format", git = "https://github.com/storytold/craft-libs", rev = "fc3262f68babdb19a98a89c415c84c6b327073d3" }
+craft-pcraft-tip = { package = "craft-pcraft-format", git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "5cae237dd98afb08a5d739ee1d302ca6f060fa28" }
 pilotphoto-raster = { workspace = true }
 pilotphoto-doc = { workspace = true }
 pilotphoto-ops = { workspace = true }
